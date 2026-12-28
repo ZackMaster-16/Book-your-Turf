@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Turf</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            padding-block: 5rem;
+            background-image: linear-gradient(
+                rgba(2, 33, 9, 0.904),
+                rgba(3, 40, 12, 0.3)
+                ),
+                url("Login.jpg");
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Dark Green Bar at the Top */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #091f0a; /* Darker green */
+            padding: 40px; /* Increased padding for more height */
+            text-align: center;
+        }
+
+        /* Centered container for both the login section and back button */
+        .centered-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            z-index: 2; /* Ensure the login section stays above the background */
+            opacity: 0; /* Initially hidden */
+            animation: fadeIn 1.5s ease-in-out forwards; /* Apply fade-in animation to the whole container */
+        }
+
+        /* Back button */
+        .back-btn {
+            background-color: #091f0a;
+            color: white;
+            font-size: 14px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s ease;
+            margin-top: 15px;
+            opacity: 0; /* Initially hidden */
+            animation: fadeIn 1.5s ease-in-out forwards; /* Apply fade-in animation to the back button */
+        }
+
+        .back-btn:hover {
+            background-color: #23b53e;
+            transform: scale(1.05);
+        }
+
+        /* Fade-In Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Login Section */
+        .login-container {
+            width: 100%;
+            background: #091f0a;  /* Changed background color to green */
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 60px; /* Added gap between dark green bar and login section */
+
+            /* Add your background image here for the login section */
+            background-image: url(''); /* ADD YOUR LOGIN SECTION BACKGROUND IMAGE PATH HERE */
+            background-size: cover;
+            background-position: center;
+
+            /* Fade-in animation applied */
+            animation: fadeIn 1.5s ease-in-out forwards; /* Added fade-in animation */
+        }
+
+        .login-container .profile-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #005b0e;
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        /* Change the profile image source to be from your local folder */
+        .login-container .profile-circle::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 60px;
+            height: 60px;
+            /* ADD YOUR LOCAL PROFILE IMAGE PATH HERE */
+            background: url('avatar logo.jpg') center/cover; /* ADD YOUR LOCAL PROFILE IMAGE PATH HERE */
+            animation: profileAnim 2s infinite alternate; /* ADD YOUR LOCAL PROFILE IMAGE PATH HERE */
+            border-radius: 50%;
+        }
+
+        .login-container form {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .login-container input[type="text"], .login-container input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .login-container input[type="text"]:focus, .login-container input[type="password"]:focus {
+            border-color: #005b0e;
+            outline: none;
+            box-shadow: 0 0 10px rgb(107, 244, 100);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login {
+            background-color: #005b0e;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn-login:hover {
+            background-color: #0b8b1f;
+            transform: scale(1.05);
+        }
+
+        @keyframes profileAnim {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dark Green Bar at the Top -->
+    <div class="top-bar"></div>
+
+    <!-- Centered Container -->
+    <div class="centered-container">
+        <!-- Login Form -->
+        <div class="login-container">
+            <form>
+                <!-- Profile Circle -->
+                <div class="profile-circle" onmouseover="startAnimation()" onmouseout="stopAnimation()"></div>
+                <h2>Login</h2>
+
+                <!-- Username and Password Fields -->
+                <input type="text" placeholder="email id" required>
+                <input type="password" placeholder="Password" required>
+                
+                <button type="button" class="btn btn-login">Login</button>
+
+                <!-- Create New Account Button (Under the Login Form) -->
+                <a href="CreateNewAccount.html">
+                    <button type="button" class="btn btn-login">Create New Account</button><!-- This button is kept -->
+                </a>
+            </form>
+        </div>
+
+        <!-- Back Button (Below the Login Section) -->
+         <a href="index.html">
+            <button type="button" class="back-btn" onclick="goBack()">Back</button>
+        </div>
+
+    <script>
+        // Back button functionality
+        function goBack() {
+            window.history.back();
+        }
+
+        // Trigger profile circle animation on hover
+        function startAnimation() {
+            document.querySelector('.profile-circle').style.animation = 'profileAnim 2s infinite alternate';
+        }
+
+        function stopAnimation() {
+            document.querySelector('.profile-circle').style.animation = 'none';
+        }
+
+        // Add fade-in effect when the page loads
+        window.onload = function() {
+            document.querySelector('.centered-container').style.animation = 'fadeIn 1.5s ease-in-out forwards';
+        };
+    </script>
+
+</body>
+</html>
